@@ -31,7 +31,4 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           claude_args: "--model claude-opus-5-5 --effort extra"
-          custom_instructions: |
-            Follow `.qa/claude_prompt.md` strictly using Claude Opus 5.5 (`extra` reasoning/effort).
-            Inspect `.qa/comparison_grid.png`, `.qa/reference/*`, and the full 3D Three.js codebase (`index.html`, `css/style.css`, `js/*.js`, `tests/*`).
-            Score Visual & Gameplay Reproducibility against https://youtu.be/VSQXM4IS8VE on a 1-10 rubric and report concrete P0/P1/P2 findings with file+line references.
+          show_full_output: true
