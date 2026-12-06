@@ -1,5 +1,5 @@
-// Main instant-play controller for 7 Days Cat-Sitting 3D (Roblox Remake)
-// Floating-pill wordless UI, 3D raycast interaction, smartphone rules, litter scoop game, & 6 Roblox endings
+// Main instant-play controller for 7 Days Cat-Sitting 3D
+// Floating-pill wordless UI, 3D raycast interaction, smartphone rules, litter scoop game, & 6 endings
 
 import { ROOMS, NIGHTS, ENDINGS, CHORE_META, HOTBAR_ACTIONS } from "./data.js";
 import {

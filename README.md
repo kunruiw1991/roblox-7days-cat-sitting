@@ -1,6 +1,6 @@
-# 7 Days Cat-Sitting 3D (Roblox Remake)
+# 7 Days Cat-Sitting 3D
 
-Interactive Three.js 3D suburban house cat-sitting & cat-rules survival game faithfully reproducing [**WE IGNORED the CAT RULES IN 7 DAYS CAT-SITTING in roblox!**](https://youtu.be/VSQXM4IS8VE) by *RABBITTURTLE Blox*.
+Interactive Three.js 3D suburban house cat-sitting & cat-rules survival game inspired by [**WE IGNORED the CAT RULES IN 7 DAYS CAT-SITTING**](https://youtu.be/VSQXM4IS8VE).
 
 **Live Game**: https://kunruiw1991.github.io/roblox-7days-cat-sitting/
 
