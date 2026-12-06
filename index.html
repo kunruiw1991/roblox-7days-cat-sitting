@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>7 Days Cat-Sitting 3D</title>
   <meta name="description" content="Three.js 3D suburban house cat-sitting & cat-rules survival game." />
   <link rel="stylesheet" href="css/style.css" />
@@ -17,6 +17,9 @@
 
     <!-- Subtle reticle for 3D raycast clicking -->
     <div id="reticle" class="reticle" aria-hidden="true"></div>
+
+    <!-- Compact transient hint pill (incomplete chores / camera framing) -->
+    <div id="toast-pill" class="toast-pill hidden" role="status" aria-live="polite"></div>
 
     <!-- Compact frosted floating top icon pill (critters-coloring-game standard) -->
     <header id="top-pill" class="floating-pill" role="toolbar" aria-label="Night and studio controls">
@@ -48,7 +51,7 @@
       </button>
     </header>
 
-    <!-- Tactile Roblox-style virtual thumbstick for iPad/mobile/mouse walking -->
+    <!-- Tactile virtual thumbstick for iPad/mobile/mouse walking -->
     <div id="move-joystick" class="move-joystick" role="application" aria-label="Walk joystick">
       <div id="joystick-knob" class="joystick-knob"></div>
     </div>
@@ -56,7 +59,7 @@
     <!-- Compact frosted floating bottom icon-only action hotbar -->
     <nav id="tool-pill" class="floating-pill" aria-label="Cat-sitting tools"></nav>
 
-    <!-- Iconic Roblox Smartphone Overlay (Cat Owner Rules & Snapshots, sb0_00 f3/f8) -->
+    <!-- Smartphone Overlay (Cat Owner Rules & Snapshots) -->
     <aside id="phone-overlay" class="phone-overlay hidden" role="dialog" aria-label="Cat-Sitting Phone">
       <div class="phone-bezel">
         <div class="phone-notch">
@@ -70,8 +73,8 @@
       </div>
     </aside>
 
-    <!-- Iconic Camera Viewfinder Frame (sb0_00 f4 / f11) -->
-    <div id="camera-frame" class="camera-frame hidden" aria-hidden="true">
+    <!-- Camera Viewfinder Frame -->
+    <div id="camera-frame" class="camera-frame hidden" role="region" aria-label="Cat camera viewfinder" aria-hidden="true">
       <span class="cam-corner tl"></span>
       <span class="cam-corner tr"></span>
       <span class="cam-corner bl"></span>
@@ -79,7 +82,7 @@
       <button id="btn-shutter" class="cam-shutter" type="button" aria-label="Snap cat photo"></button>
     </div>
 
-    <!-- Iconic Litter Box Scoop Mini-Game Overlay (sb0_00 f13 / sb0_01 f24 / sb0_02 f19) -->
+    <!-- Litter Box Scoop Mini-Game Overlay -->
     <div id="litter-overlay" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Litter Box">
       <div class="litter-card">
         <div class="litter-head">
@@ -88,6 +91,18 @@
           <button id="btn-litter-close" class="litter-close" type="button" aria-label="Close litter box">✕</button>
         </div>
         <div id="litter-tray" class="litter-tray"></div>
+      </div>
+    </div>
+
+    <!-- Kitchen Microwave Appliance Modal (Safe Reheat vs Foil Rule Break) -->
+    <div id="microwave-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="microwave-modal-title">
+      <div class="confirm-modal-card">
+        <div class="confirm-modal-icon microwave-icon" aria-hidden="true">🍲</div>
+        <p id="microwave-modal-title" class="confirm-modal-text">Microwave Dinner — Safe Bowl or Foil?</p>
+        <div class="confirm-modal-actions">
+          <button id="btn-micro-safe" class="modal-btn safe" type="button">🍲 Safe Bowl</button>
+          <button id="btn-micro-foil" class="modal-btn danger" type="button">🌌 Foil!</button>
+        </div>
       </div>
     </div>
 
@@ -108,7 +123,7 @@
       </div>
     </div>
 
-    <!-- Authentic Dark Roblox Ending Card (Cold as Ice / Blackhole / Evicted / Uh oh Stinky / Ancy / Fired / Victory) -->
+    <!-- Dark Ending Card (Cold as Ice / Blackhole / Evicted / Uh oh Stinky / Ancy / Fired / Victory) -->
     <div id="ending-overlay" class="ending-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="ending-title">
       <div class="ending-card">
         <div id="ending-tag" class="ending-tag">FAILED</div>
@@ -118,6 +133,7 @@
         <div class="ending-actions">
           <button id="btn-ending-restart" class="end-btn blue" type="button">RESTART</button>
           <button id="btn-ending-revive" class="end-btn green" type="button">REVIVE</button>
+          <button id="btn-ending-lobby" class="end-btn slate" type="button">LOBBY</button>
         </div>
       </div>
     </div>

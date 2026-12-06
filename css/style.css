@@ -53,7 +53,7 @@ html, body {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 12;
+  z-index: 62;
   opacity: 0;
   transition: opacity 0.35s ease, background 0.35s ease;
 }
@@ -87,6 +87,25 @@ html, body {
   box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.45);
   pointer-events: none;
   z-index: 14;
+}
+
+.toast-pill {
+  position: fixed;
+  top: max(68px, calc(env(safe-area-inset-top, 10px) + 58px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 55;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(20, 24, 30, 0.92);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  max-width: calc(100vw - 24px);
+  text-align: center;
 }
 
 /* Shared frosted floating pills */
@@ -383,8 +402,10 @@ html, body {
   padding: 8px 10px;
   border-radius: 14px;
   background: #1e232c;
+  color: #f8fafc;
   border: 1.5px solid rgba(59, 130, 246, 0.45);
   font-size: 13px;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -607,14 +628,16 @@ html, body {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(5, 6, 8, 0.92);
+  background: rgba(5, 6, 8, 0.78);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
 }
 .ending-card {
-  width: min(440px, 92vw);
+  position: relative;
+  z-index: 64;
+  width: min(460px, 92vw);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -638,16 +661,19 @@ html, body {
 .ending-sub {
   margin: 0;
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.85);
 }
 .ending-actions {
   display: flex;
-  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
   margin-top: 12px;
 }
 .end-btn {
-  min-width: 124px;
+  min-width: 112px;
   height: 44px;
+  padding: 0 14px;
   border-radius: 10px;
   border: none;
   font-size: 14px;
@@ -660,8 +686,9 @@ html, body {
 .end-btn:hover { transform: scale(1.06); }
 .end-btn.blue { background: #2563eb; }
 .end-btn.green { background: #22c55e; }
+.end-btn.slate { background: #475569; }
 
-/* Centered dimmed-backdrop confirmation modal for destructive reset */
+/* Centered dimmed-backdrop confirmation modal for destructive reset & microwave */
 .confirm-modal-card {
   width: min(360px, 90vw);
   background: #1a1f26;
@@ -686,6 +713,10 @@ html, body {
   justify-content: center;
   font-size: 26px;
 }
+.confirm-modal-icon.microwave-icon {
+  background: rgba(34, 197, 94, 0.18);
+  color: #4ade80;
+}
 .confirm-modal-text {
   margin: 0;
   font-size: 16px;
@@ -696,14 +727,14 @@ html, body {
   width: 100%;
   display: flex;
   justify-content: space-between;
-  gap: 18px;
+  gap: 14px;
 }
 .modal-btn {
   flex: 1;
   height: 44px;
   border-radius: 999px;
   border: none;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
   cursor: pointer;
 }
@@ -713,15 +744,17 @@ html, body {
   border: 2px solid rgba(255, 255, 255, 0.25);
 }
 .modal-btn.cancel:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+.modal-btn.safe { background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; }
 .modal-btn.danger { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; }
 
 .hidden { display: none !important; }
 
 @media (max-width: 680px) {
-  .floating-pill { gap: 4px; padding: 5px 6px; }
+  .floating-pill,
+  #tool-pill { gap: 4px; padding: 5px 6px; }
   .icon-btn { width: 34px; height: 34px; min-width: 34px; }
   .progress-capsule { height: 34px; padding: 0 9px; gap: 6px; }
   .progress-track { width: 34px; }
-  .tool-btn { width: 42px; height: 42px; min-width: 42px; font-size: 19px; }
+  .tool-btn { width: 40px; height: 40px; min-width: 40px; font-size: 18px; }
   .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

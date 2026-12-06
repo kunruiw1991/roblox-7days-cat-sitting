@@ -6,7 +6,7 @@ export const ROOMS = [
     id: "kitchen",
     icon: "🍳",
     label: "Kitchen",
-    camPos: [0.4, 2.25, 3.6],
+    camPos: [0.4, 2.2, 2.2],
     lookAt: [-2.2, 1.15, -3.2],
   },
   {
@@ -27,7 +27,7 @@ export const ROOMS = [
     id: "hallway",
     icon: "🚪",
     label: "Front Door",
-    camPos: [0.0, 2.25, 2.2],
+    camPos: [0.0, 2.25, 4.4],
     lookAt: [0.0, 1.75, 7.2],
   },
   {
@@ -41,10 +41,19 @@ export const ROOMS = [
     id: "bedroom",
     icon: "🛏️",
     label: "Bedroom",
-    camPos: [-5.6, 2.25, 5.0],
-    lookAt: [-7.8, 1.2, 8.2],
+    camPos: [-5.6, 2.25, 5.2],
+    lookAt: [-7.8, 1.15, 8.2],
   },
 ];
+
+export function classifyRoomCoords(x, z) {
+  if (x < -2.5 && z >= 3.0 && z <= 10.5) return "bedroom";
+  if (z > 7.5) return "outside";
+  if (x < -5.0 && z < 3.0) return "laundry";
+  if (x > 3.0) return "living";
+  if (z >= 3.0) return "hallway";
+  return "kitchen";
+}
 
 // All 6 iconic fail endings seen across sb0_01..sb0_04 + 7-Night Victory
 export const ENDINGS = {
